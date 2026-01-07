@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Terra - Eco Tracker</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Fonts: Poppins (Headings) and DM Sans (Body) -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="mobile-wrapper">
+        <div class="app-container">
+            
+            <!-- Header -->
+            <header>
+                <div class="brand">
+                    <!-- Ensure 'logo.png' is in your folder -->
+                    <img src="https://i.pinimg.com/1200x/eb/8f/99/eb8f99f8d6554b6e5137129d153c3b80.jpg" alt="Team Terra Logo"> 
+                </div>
+                <button class="menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </header> 
+
+            <!-- PAGE 1: HOME -->
+            <section id="home-page" class="page active">
+                
+                <!-- Streak Card -->
+                <div class="card streak-card-home" onclick="showPage('result-page')"> <!-- Clickable for demo -->
+                    <div class="card-header-row">
+                        <div class="streak-title">
+                            <i class="fa-solid fa-fire text-orange"></i> Eco Streak
+                        </div>
+                        <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                    </div>
+                    <div class="streak-days" id="home-streak-val">5 Days</div>
+                    <div class="streak-sub">Keep it going!</div>
+                </div>
+
+                <!-- Hero Section -->
+                <div class="hero-section">
+                    <h1>WHAT'S YOUR <br> <span>CARBON FOOTPRINT</span></h1>
+                    <p>Track your daily activities and understand your carbon impact with simple, data-driven insights.</p>
+                </div>
+
+                <!-- Hero Image -->
+                <div class="hero-img-box">
+                    <!-- Using a close match to the hand-holding-globe image -->
+                    <img src="https://5.imimg.com/data5/SELLER/Default/2024/3/402002879/ZR/RA/FU/782584/digital-screen-with-environment-day-1024x819-1-1000x1000.jpg" alt="Eco World">
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn btn-green" onclick="showPage('calculate-page')">Calculate Footprint</button>
+                    <button class="btn btn-white">Eco Tips</button>
+                </div>
+
+                <!-- How It Works -->
+                <div class="how-it-works">
+                    <h3>HOW IT WORKS</h3>
+                    <div class="steps-row">
+                        <div class="step">
+                            <div class="icon-circle"><i class="fa-solid fa-calculator"></i></div>
+                            <span class="step-text">Calculate<br>Impact</span>
+                        </div>
+                        <div class="step">
+                            <div class="icon-circle"><i class="fa-solid fa-leaf"></i></div>
+                            <span class="step-text">Change<br>Habits</span>
+                        </div>
+                        <div class="step">
+                            <div class="icon-circle"><i class="fa-solid fa-earth-americas"></i></div>
+                            <span class="step-text">Protect Our<br>Future</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- About Us Snippet -->
+                <div class="about-snippet">
+                    <h4>ABOUT US:</h4>
+                    <p>EcoMeter is a sustainability-focused web app designed to help individuals understand and reduce their...</p>
+                </div>
+            </section>
+
+            <!-- PAGE 2: CALCULATOR -->
+            <section id="calculate-page" class="page hidden">
+                <div class="page-header">
+                    <h2>Calculate Footprint</h2>
+                    <p>Enter your daily activities to estimate your carbon footprint.</p>
+                </div>
+
+                <form id="calc-form">
+                    <!-- Transport -->
+                    <div class="input-card">
+                        <label><i class="fa-solid fa-car"></i> Transport</label>
+                        <div class="split-input">
+                            <input type="number" id="inp-transport" value="15">
+                            <div class="select-wrapper">
+                                <select>
+                                    <option>km by Car</option>
+                                    <option>km by Bus</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <small>Ex: km by car, km by bus</small>
+                    </div>
+
+                    <!-- Energy -->
+                    <div class="input-card">
+                        <label><i class="fa-solid fa-lightbulb"></i> Energy</label>
+                        <div class="split-input">
+                            <input type="number" id="inp-energy" value="5">
+                            <div class="select-wrapper">
+                                <select>
+                                    <option>hours Electricity</option>
+                                    <option>Gas (Liters)</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <small>Ex: kWh of electricity, gas in liters</small>
+                    </div>
+
+                    <!-- Food -->
+                    <div class="input-card">
+                        <label><i class="fa-solid fa-utensils"></i> Food</label>
+                        <div class="split-input">
+                            <input type="number" id="inp-food" value="2">
+                            <div class="static-unit">Meat-based meals</div>
+                        </div>
+                        <small>Ex: USD spent on goods</small>
+                    </div>
+
+                    <!-- Purchases -->
+                    <div class="input-card">
+                        <label><i class="fa-solid fa-bag-shopping"></i> Purchases</label>
+                        <div class="split-input">
+                            <input type="number" id="inp-purchase" value="50">
+                            <div class="select-wrapper">
+                                <select>
+                                    <option>IND</option>
+                                    <option>USD</option>
+                                    <option>EUR</option>
+                                </select>
+                                <i class="fa-solid fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <small>Ex: USD spent on goods</small>
+                    </div>
+
+                    <button type="button" class="btn btn-green mt-20" onclick="calculateResult()">Calculate</button>
+                </form>
+
+                <div class="footer-estimate">
+                    <span>Daily Carbon Footprint Estimate:</span>
+                    <div class="est-val"><span id="preview-score">7.2</span> kg CO₂ <i class="fa-solid fa-leaf"></i></div>
+                </div>
+            </section>
+
+            <!-- PAGE 3: RESULT -->
+            <section id="result-page" class="page hidden">
+                
+                <!-- Main Result Card -->
+                <div class="card result-card">
+                    <div class="card-header-row">
+                        <div class="streak-title">
+                            <i class="fa-solid fa-fire text-orange"></i> Eco Streak
+                        </div>
+                    </div>
+                    
+                    <!-- Cute Earth Graphic -->
+                    <div class="earth-container">
+                        <img src="https://i.pinimg.com/736x/96/8e/da/968eda5e70b1ee7f8490d5238205515f.jpg" class="earth-icon" alt="Happy Earth">
+                        <div class="sparkle s1">✨</div>
+                        <div class="sparkle s2">✨</div>
+                    </div>
+
+                    <div class="status-msg">
+                        <i class="fa-solid fa-circle-check"></i> Today Logged Successfully!
+                    </div>
+
+                    <div class="score-pill">
+                        <span id="final-score">7.2</span> kg CO₂ <i class="fa-solid fa-leaf"></i>
+                    </div>
+
+                    <!-- Impact Warning (Dynamic class: low, medium, high) -->
+                    <div class="impact-badge medium-impact" id="impact-badge">
+                        <i class="fa-solid fa-triangle-exclamation"></i> <span id="impact-text">Medium Impact</span>
+                    </div>
+
+                    <div class="tip-line">
+                        <span class="tip-bold">Tip:</span> Use public transport & reduce electricity use 💡
+                    </div>
+                </div>
+
+                <!-- Streak Tracker -->
+                <div class="card streak-tracker">
+                    <div class="tracker-header">
+                        <i class="fa-solid fa-fire text-orange"></i> Streak: <span id="final-streak-val">5 Days</span>
+                    </div>
+
+                    <div class="badges-container">
+                        <!-- 3 Days Badge -->
+                        <div class="badge-item active">
+                            <div class="badge-circle">
+                                <i class="fa-solid fa-seedling"></i>
+                                <div class="check-mark"><i class="fa-solid fa-check"></i></div>
+                            </div>
+                            <span class="days-label">3 days</span>
+                            <span class="rank-label">Green<br>Beginner</span>
+                        </div>
+
+                        <!-- 7 Days Badge -->
+                        <div class="badge-item" id="badge-7">
+                            <div class="badge-circle">
+                                <i class="fa-solid fa-globe"></i>
+                                <div class="check-mark"><i class="fa-solid fa-check"></i></div>
+                            </div>
+                            <span class="days-label">7 days</span>
+                            <span class="rank-label">Eco<br>Warrior</span>
+                        </div>
+
+                        <!-- 14 Days Badge -->
+                        <div class="badge-item" id="badge-14">
+                            <div class="badge-circle">
+                                <i class="fa-solid fa-earth-asia"></i>
+                                <div class="check-mark"><i class="fa-solid fa-check"></i></div>
+                            </div>
+                            <span class="days-label">14 days</span>
+                            <span class="rank-label">Planet<br>Protector</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-green mt-20" onclick="showPage('home-page')">Log Tomorrow's Footprint</button>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
